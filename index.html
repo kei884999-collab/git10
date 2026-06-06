@@ -1,0 +1,132 @@
+<!-- 파일명: index.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>복권 추첨기</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .numbers {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .ball {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #ffcc00;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .info {
+      margin-top: 15px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🎉 복권 추첨기 🎉</h1>
+
+    <div class="numbers" id="numbers"></div>
+
+    <button onclick="drawLotto()">추첨하기</button>
+
+    <div class="info">
+      1 ~ 45 사이의 숫자 6개를 추첨합니다.
+    </div>
+  </div>
+
+  <script>
+    function drawLotto() {
+      const numbers = [];
+
+      while (numbers.length < 6) {
+        const num = Math.floor(Math.random() * 45) + 1;
+
+        if (!numbers.includes(num)) {
+          numbers.push(num);
+        }
+      }
+
+      numbers.sort((a, b) => a - b);
+
+      const container = document.getElementById("numbers");
+      container.innerHTML = "";
+
+      numbers.forEach(num => {
+        const ball = document.createElement("div");
+        ball.className = "ball";
+        ball.textContent = num;
+        container.appendChild(ball);
+      });
+    }
+  </script>
+
+</body>
+</html>
